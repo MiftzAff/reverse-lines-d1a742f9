@@ -1,2 +1,2 @@
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-writeFileSync('/output/' + readdirSync('/input')[0].slice(0, -2) + 'out', [...readFileSync('/input/' + readdirSync('/input')[0], 'utf8').replace(/[^\n]$/,'$&\n')].reverse().join('').split('\n').reverse().join('\n'));
+import{readFileSync,writeFileSync,readdirSync}from'node:fs'
+writeFileSync('/output/'+readdirSync('/input')[0].slice(0,-2)+'out',[...readFileSync('/input/'+readdirSync('/input')[0],'utf8')].reverse().join('').split('\n').reverse().join('\n'))
