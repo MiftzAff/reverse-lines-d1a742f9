@@ -1,6 +1,2 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-const file = readdirSync('/input')[0];
-const text = readFileSync('/input/' + file, 'utf8');
-let output = [...text].reverse().join('').split('\n').reverse().join('\n');
-if (text && !text.endsWith('\n')) output += '\n';
-writeFileSync('/output/' + file.slice(0, -2) + 'out', output);
+writeFileSync('/output/' + readdirSync('/input')[0].slice(0, -2) + 'out', !readFileSync('/input/' + readdirSync('/input')[0], 'utf8') || readFileSync('/input/' + readdirSync('/input')[0], 'utf8').endsWith('\n') ? [...readFileSync('/input/' + readdirSync('/input')[0], 'utf8')].reverse().join('').split('\n').reverse().join('\n') : [...readFileSync('/input/' + readdirSync('/input')[0], 'utf8')].reverse().join('').split('\n').reverse().join('\n') + '\n');
